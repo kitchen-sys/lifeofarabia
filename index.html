@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trader of the Arabian Sea - An Islamic Golden Age Simulation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Reem+Kufi:wght@400;500;600;700&family=Scheherazade+New:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'sand': {
+                            50: '#fefdfb',
+                            100: '#fdf9f0',
+                            200: '#f9f0d9',
+                            300: '#f3e2b8',
+                            400: '#e8c878',
+                            500: '#d4a84b',
+                            600: '#b8862f',
+                            700: '#8f6623',
+                            800: '#6b4c1c',
+                            900: '#4a3515',
+                        },
+                        'lapis': {
+                            50: '#f0f4ff',
+                            100: '#e0e9ff',
+                            200: '#b8d0ff',
+                            300: '#7aa8ff',
+                            400: '#3d7bff',
+                            500: '#1e4d8c',
+                            600: '#1a3f73',
+                            700: '#152f55',
+                            800: '#0f2240',
+                            900: '#0a1628',
+                        },
+                        'gold': {
+                            50: '#fffef5',
+                            100: '#fffadb',
+                            200: '#fff3a8',
+                            300: '#ffe566',
+                            400: '#ffd700',
+                            500: '#d4af37',
+                            600: '#b8962f',
+                            700: '#8b7226',
+                            800: '#5c4b19',
+                            900: '#3d320f',
+                        },
+                        'henna': {
+                            500: '#8b4513',
+                            600: '#723a10',
+                            700: '#5a2e0d',
+                        },
+                        'turquoise': {
+                            400: '#40e0d0',
+                            500: '#30b8a8',
+                            600: '#248f82',
+                        },
+                        'parchment': '#f4e4c1',
+                        'ink': '#2c1810',
+                    },
+                    fontFamily: {
+                        'display': ['Reem Kufi', 'sans-serif'],
+                        'body': ['Amiri', 'serif'],
+                        'arabic': ['Scheherazade New', 'serif'],
+                    },
+                }
+            }
+        }
+    </script>
+</head>
+<body class="min-h-screen bg-sand-200 text-ink font-body overflow-x-hidden">
+    
+    <!-- Decorative Background Pattern -->
+    <div class="fixed inset-0 islamic-pattern opacity-10 pointer-events-none z-0"></div>
+    
+    <!-- ==================== TITLE SCREEN ==================== -->
+    <div id="title-screen" class="screen active min-h-screen flex flex-col items-center justify-start pt-8 p-4 relative z-10">
+        <div class="text-center max-w-2xl mx-auto">
+            <!-- Decorative Top Border -->
+            <div class="geometric-border h-8 w-64 mx-auto mb-8 opacity-80"></div>
+            
+            <!-- Title -->
+            <h1 class="font-display text-5xl md:text-7xl text-lapis-600 mb-2 tracking-wide animate-fade-in">
+                تاجر البحر
+            </h1>
+            <h2 class="font-display text-2xl md:text-4xl text-gold-600 mb-4 animate-fade-in animation-delay-200">
+                Trader of the Arabian Sea
+            </h2>
+            <p class="font-body text-lg text-henna-600 italic mb-8 animate-fade-in animation-delay-400">
+                A Journey Through the Islamic Golden Age
+            </p>
+            
+            <!-- Decorative Dhow Ship -->
+            <div class="dhow-container mx-auto mb-8">
+                <div class="dhow-ship animate-float"></div>
+                <div class="dhow-waves"></div>
+            </div>
+            
+            <!-- Bismillah -->
+            <p class="font-arabic text-2xl text-lapis-500 mb-8 animate-fade-in animation-delay-600">
+                بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ
+            </p>
+            
+            <!-- Start Button -->
+            <button onclick="game.showScreen('tutorial-screen')" 
+                    class="btn-primary text-xl px-12 py-4 animate-fade-in animation-delay-800">
+                Begin Your Journey
+            </button>
+            
+            <!-- Info Text -->
+            <p class="text-sm text-sand-700 mt-8 max-w-md mx-auto animate-fade-in animation-delay-1000">
+                Experience the rise of Islam as a merchant traversing the historic trade routes 
+                of the Arabian Sea. Learn the principles of honest trade, charity, and faith.
+            </p>
+            
+            <!-- Decorative Bottom Border -->
+            <div class="geometric-border h-8 w-64 mx-auto mt-8 opacity-80 rotate-180"></div>
+        </div>
+    </div>
+    
+    <!-- ==================== HOW TO PLAY / TUTORIAL ==================== -->
+    <div id="tutorial-screen" class="screen min-h-screen flex items-start justify-center pt-8 p-4 relative z-10">
+        <div class="card max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="card-header text-center">
+                <h2 class="font-display text-3xl text-lapis-600">How to Play</h2>
+                <p class="text-sand-700 mt-2">Learn the ways of the merchant</p>
+            </div>
+            
+            <div class="card-body space-y-6">
+                <!-- Overview -->
+                <div class="tutorial-section">
+                    <h3 class="font-display text-xl text-lapis-600 mb-2"><i class="fa-solid fa-scroll mr-2"></i>Your Journey</h3>
+                    <p class="text-ink leading-relaxed">
+                        You are a merchant living during the rise of Islam (610 CE). Travel the Arabian Sea trade routes, 
+                        buy and sell goods, and make choices that shape your life. Experience history as it unfolds around you.
+                    </p>
+                </div>
+                
+                <!-- Turn System -->
+                <div class="tutorial-section">
+                    <h3 class="font-display text-xl text-lapis-600 mb-2"><i class="fa-solid fa-calendar-days mr-2"></i>Turns & Time</h3>
+                    <p class="text-ink leading-relaxed">
+                        The game moves by <strong>seasons</strong> (Spring → Summer → Autumn → Winter). 
+                        Each year you age. Trade, travel, and make decisions each season, then click 
+                        <span class="inline-block bg-lapis-600 text-sand-100 px-2 py-1 rounded text-sm">Next Season</span> to advance.
+                    </p>
+                </div>
+                
+                <!-- Resources -->
+                <div class="tutorial-section">
+                    <h3 class="font-display text-xl text-lapis-600 mb-2"><i class="fa-solid fa-chart-simple mr-2"></i>Your Resources</h3>
+                    <div class="grid grid-cols-2 gap-3 mt-3">
+                        <div class="bg-sand-100 p-3 rounded-lg">
+                            <i class="fa-solid fa-coins text-gold-500 text-xl"></i>
+                            <span class="font-display text-lapis-600 ml-2">Gold</span>
+                            <p class="text-sm text-sand-700 mt-1">Buy goods, travel, give charity</p>
+                        </div>
+                        <div class="bg-sand-100 p-3 rounded-lg">
+                            <i class="fa-solid fa-heart text-red-400 text-xl"></i>
+                            <span class="font-display text-lapis-600 ml-2">Health</span>
+                            <p class="text-sm text-sand-700 mt-1">If it reaches 0, you die</p>
+                        </div>
+                        <div class="bg-sand-100 p-3 rounded-lg">
+                            <i class="fa-solid fa-star text-turquoise-400 text-xl"></i>
+                            <span class="font-display text-lapis-600 ml-2">Reputation</span>
+                            <p class="text-sm text-sand-700 mt-1">Honest dealings earn respect</p>
+                        </div>
+                        <div class="bg-sand-100 p-3 rounded-lg">
+                            <i class="fa-solid fa-moon text-green-400 text-xl"></i>
+                            <span class="font-display text-lapis-600 ml-2">Faith</span>
+                            <p class="text-sm text-sand-700 mt-1">Grows through righteous choices</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Five Pillars -->
+                <div class="tutorial-section">
+                    <h3 class="font-display text-xl text-lapis-600 mb-2"><i class="fa-solid fa-mosque mr-2"></i>The Five Pillars of Islam</h3>
+                    <p class="text-ink leading-relaxed mb-3">
+                        As Islam emerges during your lifetime, you can embrace its teachings:
+                    </p>
+                    <div class="space-y-2 text-sm">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-star-and-crescent text-lapis-500 w-5 text-center"></i>
+                            <strong>Shahada</strong> - Declaration of faith
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-person-praying text-lapis-500 w-5 text-center"></i>
+                            <strong>Salat</strong> - Five daily prayers
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-hand-holding-heart text-lapis-500 w-5 text-center"></i>
+                            <strong>Zakat</strong> - Giving charity to purify wealth
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-moon text-lapis-500 w-5 text-center"></i>
+                            <strong>Sawm</strong> - Fasting during Ramadan
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-kaaba text-lapis-500 w-5 text-center"></i>
+                            <strong>Hajj</strong> - Pilgrimage to Mecca
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Islamic Economics -->
+                <div class="tutorial-section">
+                    <h3 class="font-display text-xl text-lapis-600 mb-2"><i class="fa-solid fa-scale-balanced mr-2"></i>Honest Trade</h3>
+                    <p class="text-ink leading-relaxed">
+                        Islam teaches fair economic principles. You will face choices about:
+                    </p>
+                    <ul class="mt-2 space-y-1 text-sm text-sand-700">
+                        <li><i class="fa-solid fa-xmark text-red-500 mr-1"></i> <strong>Riba (Interest)</strong> - Lending money for profit is forbidden</li>
+                        <li><i class="fa-solid fa-check text-green-500 mr-1"></i> <strong>Fair Scales</strong> - Never cheat in measurements</li>
+                        <li><i class="fa-solid fa-check text-green-500 mr-1"></i> <strong>Zakat</strong> - Share your wealth with those in need</li>
+                        <li><i class="fa-solid fa-check text-green-500 mr-1"></i> <strong>Mudarabah</strong> - Fair profit-sharing partnerships</li>
+                    </ul>
+                </div>
+                
+                <!-- Tips -->
+                <div class="tutorial-section">
+                    <h3 class="font-display text-xl text-lapis-600 mb-2"><i class="fa-solid fa-lightbulb mr-2"></i>Tips</h3>
+                    <ul class="space-y-2 text-sm text-sand-700">
+                        <li><i class="fa-solid fa-angle-right text-gold-500 mr-1"></i> Buy goods where they're cheap, sell where they're expensive</li>
+                        <li><i class="fa-solid fa-angle-right text-gold-500 mr-1"></i> Visit the <strong>Mosque</strong> to pray, give charity, and learn</li>
+                        <li><i class="fa-solid fa-angle-right text-gold-500 mr-1"></i> Your choices affect your faith, reputation, and wealth</li>
+                        <li><i class="fa-solid fa-angle-right text-gold-500 mr-1"></i> Historical events will unfold as you play - watch for banners!</li>
+                        <li><i class="fa-solid fa-angle-right text-gold-500 mr-1"></i> There's no "winning" - live a good life and see how your story ends</li>
+                    </ul>
+                </div>
+                
+                <!-- Continue Button -->
+                <button onclick="game.showScreen('character-creation')" 
+                        class="btn-primary w-full text-xl py-4 mt-4">
+                    Create Your Merchant
+                </button>
+                
+                <p class="text-center text-sm text-sand-600">
+                    بِسْمِ اللَّهِ — In the name of God
+                </p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- ==================== CHARACTER CREATION ==================== -->
+    <div id="character-creation" class="screen min-h-screen flex items-start justify-center pt-8 p-4 relative z-10">
+        <div class="card max-w-lg w-full">
+            <div class="card-header">
+                <h2 class="font-display text-3xl text-lapis-600 text-center">Create Your Trader</h2>
+                <p class="text-center text-sand-700 mt-2">The year is 610 CE, in the blessed lands of Arabia</p>
+            </div>
+            
+            <div class="card-body space-y-6">
+                <!-- Name Input -->
+                <div>
+                    <label class="block font-display text-lg text-henna-600 mb-2">Your Name</label>
+                    <input type="text" id="player-name" placeholder="Enter your name..." 
+                           class="w-full px-4 py-3 bg-sand-100 border-2 border-sand-400 rounded-lg 
+                                  font-body text-lg focus:border-gold-500 focus:outline-none
+                                  placeholder-sand-500 transition-colors">
+                </div>
+                
+                <!-- Birthplace Selection -->
+                <div>
+                    <label class="block font-display text-lg text-henna-600 mb-2">Birthplace</label>
+                    <div class="grid grid-cols-2 gap-3" id="birthplace-grid">
+                        <button class="birthplace-btn selected" data-city="mecca">
+                            <span class="font-display text-lg">Mecca</span>
+                            <span class="text-sm opacity-75">Sacred City</span>
+                        </button>
+                        <button class="birthplace-btn" data-city="medina">
+                            <span class="font-display text-lg">Medina</span>
+                            <span class="text-sm opacity-75">City of Light</span>
+                        </button>
+                        <button class="birthplace-btn" data-city="aden">
+                            <span class="font-display text-lg">Aden</span>
+                            <span class="text-sm opacity-75">Gateway to the Sea</span>
+                        </button>
+                        <button class="birthplace-btn" data-city="basra">
+                            <span class="font-display text-lg">Basra</span>
+                            <span class="text-sm opacity-75">Pearl of the Gulf</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Starting Trait -->
+                <div>
+                    <label class="block font-display text-lg text-henna-600 mb-2">Your Father's Trade</label>
+                    <select id="starting-trait" 
+                            class="w-full px-4 py-3 bg-sand-100 border-2 border-sand-400 rounded-lg
+                                   font-body text-lg focus:border-gold-500 focus:outline-none cursor-pointer">
+                        <option value="merchant">Merchant (+10% Starting Gold)</option>
+                        <option value="sailor">Sailor (+1 Seamanship)</option>
+                        <option value="scholar">Scholar (+1 Wisdom)</option>
+                        <option value="craftsman">Craftsman (Start with Goods)</option>
+                    </select>
+                </div>
+                
+                <!-- Start Game Button -->
+                <button onclick="game.startGame()" 
+                        class="btn-primary w-full text-xl py-4 mt-4">
+                    Set Sail on Your Destiny
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- ==================== MAIN GAME SCREEN ==================== -->
+    <div id="game-screen" class="screen min-h-screen relative z-10">
+        
+        <!-- Top Status Bar -->
+        <header class="bg-lapis-700 text-sand-100 py-3 px-4 shadow-lg sticky top-0 z-50">
+            <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+                <!-- Player Info -->
+                <div class="flex items-center gap-4">
+                    <div class="text-center">
+                        <span id="display-name" class="font-display text-lg">Merchant</span>
+                        <span class="text-sand-300 text-sm ml-2">Age: <span id="display-age">25</span></span>
+                    </div>
+                </div>
+                
+                <!-- Date & Season -->
+                <div class="text-center">
+                    <div class="font-display text-lg">
+                        <span id="display-season" class="text-gold-400">Spring</span>
+                        <span id="display-year" class="ml-2">610 CE</span>
+                    </div>
+                    <div class="text-sm text-sand-300">
+                        <span id="display-location">Mecca</span>
+                    </div>
+                </div>
+                
+                <!-- Key Stats -->
+                <div class="flex items-center gap-4 text-sm">
+                    <div class="flex items-center gap-1" title="Gold Dinars">
+                        <i class="fa-solid fa-coins text-gold-400"></i>
+                        <span id="display-gold">100</span>
+                    </div>
+                    <div class="flex items-center gap-1" title="Health">
+                        <i class="fa-solid fa-heart text-red-400"></i>
+                        <span id="display-health">100</span>
+                    </div>
+                    <div class="flex items-center gap-1" title="Reputation">
+                        <i class="fa-solid fa-star text-turquoise-400"></i>
+                        <span id="display-reputation">50</span>
+                    </div>
+                    <div class="flex items-center gap-1" title="Faith">
+                        <i class="fa-solid fa-moon text-green-400"></i>
+                        <span id="display-faith">0</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+        
+        <!-- Main Content Area -->
+        <main class="max-w-6xl mx-auto p-4 pb-24">
+            
+            <!-- Five Pillars Progress -->
+            <section class="card mb-6">
+                <div class="card-header flex items-center justify-between">
+                    <h3 class="font-display text-xl text-lapis-600">The Five Pillars of Islam</h3>
+                    <span class="text-sm text-sand-600">Your Spiritual Journey</span>
+                </div>
+                <div class="card-body">
+                    <div class="grid grid-cols-5 gap-2 md:gap-4">
+                        <!-- Shahada -->
+                        <div class="pillar-card" id="pillar-shahada" data-pillar="shahada">
+                            <div class="pillar-icon"><i class="fa-solid fa-star-and-crescent"></i></div>
+                            <div class="pillar-name">Shahada</div>
+                            <div class="pillar-progress">
+                                <div class="pillar-progress-bar" id="shahada-bar" style="width: 0%"></div>
+                            </div>
+                            <div class="pillar-status text-xs">Faith</div>
+                        </div>
+                        <!-- Salat -->
+                        <div class="pillar-card" id="pillar-salat" data-pillar="salat">
+                            <div class="pillar-icon"><i class="fa-solid fa-person-praying"></i></div>
+                            <div class="pillar-name">Salat</div>
+                            <div class="pillar-progress">
+                                <div class="pillar-progress-bar" id="salat-bar" style="width: 0%"></div>
+                            </div>
+                            <div class="pillar-status text-xs">Prayer</div>
+                        </div>
+                        <!-- Zakat -->
+                        <div class="pillar-card" id="pillar-zakat" data-pillar="zakat">
+                            <div class="pillar-icon"><i class="fa-solid fa-hand-holding-heart"></i></div>
+                            <div class="pillar-name">Zakat</div>
+                            <div class="pillar-progress">
+                                <div class="pillar-progress-bar" id="zakat-bar" style="width: 0%"></div>
+                            </div>
+                            <div class="pillar-status text-xs">Charity</div>
+                        </div>
+                        <!-- Sawm -->
+                        <div class="pillar-card" id="pillar-sawm" data-pillar="sawm">
+                            <div class="pillar-icon"><i class="fa-solid fa-moon"></i></div>
+                            <div class="pillar-name">Sawm</div>
+                            <div class="pillar-progress">
+                                <div class="pillar-progress-bar" id="sawm-bar" style="width: 0%"></div>
+                            </div>
+                            <div class="pillar-status text-xs">Fasting</div>
+                        </div>
+                        <!-- Hajj -->
+                        <div class="pillar-card" id="pillar-hajj" data-pillar="hajj">
+                            <div class="pillar-icon"><i class="fa-solid fa-kaaba"></i></div>
+                            <div class="pillar-name">Hajj</div>
+                            <div class="pillar-progress">
+                                <div class="pillar-progress-bar" id="hajj-bar" style="width: 0%"></div>
+                            </div>
+                            <div class="pillar-status text-xs">Pilgrimage</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Event/Story Panel -->
+            <section class="card mb-6" id="event-panel">
+                <div class="card-header">
+                    <h3 class="font-display text-xl text-lapis-600" id="event-title">A New Beginning</h3>
+                </div>
+                <div class="card-body">
+                    <div id="event-text" class="prose prose-lg text-ink leading-relaxed mb-6">
+                        <p>The sun rises over the mountains of Mecca. You stand at the crossroads of destiny, 
+                        a young trader ready to make your mark on the world. The markets are bustling with 
+                        merchants from distant lands, and the scent of frankincense fills the air.</p>
+                        <p class="mt-4">What will you do this season?</p>
+                    </div>
+                    
+                    <!-- Event Choices -->
+                    <div id="event-choices" class="space-y-3">
+                        <!-- Choices will be dynamically inserted here -->
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Life Log -->
+            <section class="card mb-6">
+                <div class="card-header flex items-center justify-between cursor-pointer" onclick="toggleLifeLog()">
+                    <h3 class="font-display text-xl text-lapis-600">Life Chronicle</h3>
+                    <span id="log-toggle" class="text-sand-600">▼</span>
+                </div>
+                <div id="life-log" class="card-body max-h-48 overflow-y-auto border-t border-sand-300">
+                    <div id="log-entries" class="space-y-2 text-sm">
+                        <!-- Log entries will be added here -->
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Quick Stats Grid -->
+            <section class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                <!-- Inventory Summary -->
+                <div class="card cursor-pointer hover:border-gold-500 transition-colors" onclick="game.showModal('inventory')">
+                    <div class="card-body text-center">
+                        <div class="text-3xl mb-2 text-henna-600"><i class="fa-solid fa-box-open"></i></div>
+                        <div class="font-display text-lg text-lapis-600">Inventory</div>
+                        <div class="text-sm text-sand-600"><span id="inventory-count">0</span> items</div>
+                    </div>
+                </div>
+                
+                <!-- Ship Status -->
+                <div class="card cursor-pointer hover:border-gold-500 transition-colors" onclick="game.showModal('ship')">
+                    <div class="card-body text-center">
+                        <div class="text-3xl mb-2 text-lapis-500"><i class="fa-solid fa-sailboat"></i></div>
+                        <div class="font-display text-lg text-lapis-600">Ship</div>
+                        <div class="text-sm text-sand-600" id="ship-status">No Ship</div>
+                    </div>
+                </div>
+                
+                <!-- Family -->
+                <div class="card cursor-pointer hover:border-gold-500 transition-colors" onclick="game.showModal('family')">
+                    <div class="card-body text-center">
+                        <div class="text-3xl mb-2 text-henna-500"><i class="fa-solid fa-people-roof"></i></div>
+                        <div class="font-display text-lg text-lapis-600">Family</div>
+                        <div class="text-sm text-sand-600" id="family-status">Unmarried</div>
+                    </div>
+                </div>
+                
+                <!-- Skills -->
+                <div class="card cursor-pointer hover:border-gold-500 transition-colors" onclick="game.showModal('skills')">
+                    <div class="card-body text-center">
+                        <div class="text-3xl mb-2 text-gold-600"><i class="fa-solid fa-book"></i></div>
+                        <div class="font-display text-lg text-lapis-600">Skills</div>
+                        <div class="text-sm text-sand-600">View Details</div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Action Buttons -->
+            <section class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <button onclick="game.showModal('trade')" class="btn-secondary py-4">
+                    <span class="text-2xl block mb-1"><i class="fa-solid fa-store"></i></span>
+                    <span class="font-display">Trade</span>
+                </button>
+                <button onclick="game.showModal('travel')" class="btn-secondary py-4">
+                    <span class="text-2xl block mb-1"><i class="fa-solid fa-map-location-dot"></i></span>
+                    <span class="font-display">Travel</span>
+                </button>
+                <button onclick="game.showModal('mosque')" class="btn-secondary py-4">
+                    <span class="text-2xl block mb-1"><i class="fa-solid fa-mosque"></i></span>
+                    <span class="font-display">Mosque</span>
+                </button>
+                <button onclick="game.advanceTurn()" class="btn-primary py-4">
+                    <span class="text-2xl block mb-1"><i class="fa-solid fa-forward"></i></span>
+                    <span class="font-display">Next Season</span>
+                </button>
+            </section>
+            
+        </main>
+        
+        <!-- Bottom Navigation (Mobile) -->
+        <nav class="fixed bottom-0 left-0 right-0 bg-lapis-800 text-sand-100 py-2 px-4 md:hidden z-50">
+            <div class="flex justify-around items-center">
+                <button onclick="game.showModal('inventory')" class="flex flex-col items-center p-2">
+                    <i class="fa-solid fa-box-open text-xl"></i>
+                    <span class="text-xs">Items</span>
+                </button>
+                <button onclick="game.showModal('trade')" class="flex flex-col items-center p-2">
+                    <i class="fa-solid fa-store text-xl"></i>
+                    <span class="text-xs">Trade</span>
+                </button>
+                <button onclick="game.showModal('travel')" class="flex flex-col items-center p-2">
+                    <i class="fa-solid fa-map-location-dot text-xl"></i>
+                    <span class="text-xs">Travel</span>
+                </button>
+                <button onclick="game.showModal('mosque')" class="flex flex-col items-center p-2">
+                    <i class="fa-solid fa-mosque text-xl"></i>
+                    <span class="text-xs">Faith</span>
+                </button>
+            </div>
+        </nav>
+    </div>
+    
+    <!-- ==================== GAME OVER SCREEN ==================== -->
+    <div id="game-over" class="screen min-h-screen flex items-start justify-center pt-8 p-4 relative z-10">
+        <div class="card max-w-lg w-full text-center">
+            <div class="card-header">
+                <h2 class="font-display text-3xl text-lapis-600">Your Journey Has Ended</h2>
+            </div>
+            <div class="card-body">
+                <p class="font-arabic text-2xl text-gold-600 mb-4">إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ</p>
+                <p class="text-sand-700 italic mb-6">"Indeed, to Allah we belong and to Him we shall return."</p>
+                
+                <div id="game-over-summary" class="text-left space-y-4 mb-6">
+                    <!-- Summary will be inserted here -->
+                </div>
+                
+                <button onclick="game.restart()" class="btn-primary text-xl px-8 py-4">
+                    Begin a New Life
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- ==================== MODAL OVERLAY ==================== -->
+    <div id="modal-overlay" class="fixed inset-0 bg-ink/70 z-[100] hidden items-center justify-center p-4" onclick="game.closeModalOnOverlay(event)">
+        <div id="modal-container" class="card max-w-2xl w-full max-h-[85vh] overflow-hidden flex flex-col animate-slide-up">
+            <div class="card-header flex items-center justify-between sticky top-0 bg-parchment z-10">
+                <h3 id="modal-title" class="font-display text-2xl text-lapis-600">Modal Title</h3>
+                <button onclick="game.closeModal()" class="text-3xl text-sand-600 hover:text-lapis-600 transition-colors leading-none">&times;</button>
+            </div>
+            <div id="modal-body" class="card-body overflow-y-auto flex-1">
+                <!-- Modal content will be dynamically inserted here -->
+            </div>
+        </div>
+    </div>
+    
+    <!-- ==================== NOTIFICATION TOAST ==================== -->
+    <div id="toast-container" class="fixed top-20 right-4 z-[200] space-y-2">
+        <!-- Toasts will be dynamically added here -->
+    </div>
+    
+    <!-- ==================== HISTORICAL EVENT BANNER ==================== -->
+    <div id="historical-banner" class="fixed top-0 left-0 right-0 bg-gold-500 text-ink py-3 px-4 text-center z-[150] transform -translate-y-full transition-transform duration-500">
+        <div class="max-w-4xl mx-auto">
+            <span class="font-display text-lg" id="historical-text">Historical Event</span>
+        </div>
+    </div>
+    
+    <script src="game.js"></script>
+</body>
+</html>
